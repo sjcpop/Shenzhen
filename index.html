@@ -133,6 +133,7 @@
       font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
+      flex-shrink: 0;
     }
     .sidebar-header strong { color: var(--text); }
     .search-bar {
@@ -142,6 +143,7 @@
       align-items: center;
       gap: 6px;
       background: var(--panel);
+      flex-shrink: 0;
     }
     .search-input-wrap {
       position: relative;
@@ -465,7 +467,7 @@
         2: '<strong>Day 2 · Wed 30 Dec:</strong> Breakfast at 岗厦村 → north 2 stops to Lotus Hill → back to Ping An North Tower for lunch → one continuous westward run along Line 1/12 (OCT-LOFT → MixC World → Nantou Ancient City) → 俗器 Guizhou BBQ dinner on the way back to Futian.',
         3: '<strong>Day 3 · Thu 31 Dec (NYE):</strong> Optional morning detour to Dafen (L3) or 水立方 spa, then East Futian cluster: Upperhills (fufuchilli + 7pm snowfall) → taxi south to Civic Centre 9pm light show → walkable drinks at Riad.',
         4: '<strong>Day 4 · Fri 1 Jan:</strong> One stop east to Huaqiangbei for dim sum & electronics, then a single westbound Line 2 sweep: 侨香 (E.L.BLOSSOMS) → 后海 (Coastal City & MixC Shenzhen Bay) → Shenzhen Bay Park → Talent Park 7pm light show.',
-        5: '<strong>Day 5 · Sat 2 Jan (4pm HKIA flight):</strong> Last 肠粉 at 岗厦村 → Line 1 east to MixC Luohu (9:45am souvenirs + 11am 芸山季 lunch, leave by 11:50am) → hotel bags ~12:15pm → DiDi/car via Shenzhen Bay Port (~1.5h total) to HKIA by ~1:50pm.'
+        5: '<strong>Day 5 · Sat 2 Jan (4pm HKIA flight):</strong> Last 肠粉 at 岗厦村 → Line 1 east to MixC Luohu (9:45am souvenirs + 11am 芸山季 lunch, leave by 11:50am) → hotel bags ~12:15pm → direct DiDi/car from hotel to HKIA (~75–90m via Shenzhen Bay Bridge, arriving ~1:45pm).'
       },
       zh: {
         all: '<strong>五日总览：</strong>以福田中心区为大本营。第1天沿福田中轴步行向西，再东行至东门夜市；第2天早起北上莲花山，随后一路向西逛华侨城、万象天地与南头古城；第3天聚焦福田东（可选大芬油画村或水立方）与市民中心跨年；第4天早茶华强北后沿2号线一路向西至深圳湾与人才公园；第5天东去罗湖万象城扫货吃菌锅，12:15回酒店取行李后打车/专车经深圳湾口岸前往香港国际机场。',
@@ -641,13 +643,13 @@
       },
       {
         id: 'd5-3', day: 5, order: 3, lat: 22.4978, lng: 113.9445, alt: false,
-        en: { name: '深圳湾口岸 Shenzhen Bay Port (DiDi / Car)', time: '12:15 PM – 1:10 PM', metro: 'DiDi from Hotel (~25m)', note: 'Collect bags at hotel ~12:15pm → DiDi (~25m) to Shenzhen Bay Port → clear border (~25–35m) → HK taxi/car to HKIA. (Or book a 粤港两地牌 cross-border car door-to-door ~75–90m total.)' },
-        zh: { name: '深圳湾口岸（滴滴 / 粤港专车过关）', time: '12:15 – 13:10', metro: '酒店打滴滴约25分钟', note: '12:15回酒店取行李打车赴深圳湾口岸（约25分钟），过关约25–35分钟后换乘香港的士/巴士；或直接预约粤港两地牌专车酒店直达机场（全程约75–90分钟）。' }
+        en: { name: 'Direct DiDi / Car: Hotel → HKIA (via Shenzhen Bay)', time: '12:15 PM Depart', metro: 'Door-to-door from Hotel (~75–90m total)', note: 'Collect bags at hotel ~12:15pm, take cross-border DiDi/car straight from hotel through Shenzhen Bay Port & across the bridge to HKIA (no ferry, no train transfer).' },
+        zh: { name: '滴滴/专车直达香港机场（经深圳湾口岸）', time: '12:15 酒店出发', metro: '酒店门口直达机场（全程约75–90分钟）', note: '12:15回酒店取行李后直接上车，经深圳湾口岸及深圳湾大桥直达香港国际机场，无需换乘或坐船。' }
       },
       {
         id: 'd5-4', day: 5, order: 4, lat: 22.3080, lng: 113.9185, alt: false,
-        en: { name: '香港国际机场 HKIA (Terminal 1)', time: '1:50 PM (4pm Flight)', metro: 'HK Taxi / Cross-border Car (~35–40m)', note: '~35–40m drive from Shenzhen Bay Port across Shenzhen Bay Bridge. Arriving ~1:50pm gives a 2h10m buffer before 4:00pm flight.' },
-        zh: { name: '香港国际机场 HKIA（T1航站楼）', time: '13:50 抵达（16:00起飞）', metro: '香港的士 / 专车约35–40分钟', note: '经深圳湾大桥直达机场约35–40分钟，13:50左右抵达为16:00航班预留2小时+缓冲。' }
+        en: { name: '香港国际机场 HKIA (Terminal 1)', time: '1:45 PM (4pm Flight)', metro: 'Direct DiDi drop-off', note: 'Arriving ~1:45pm gives a 2h15m buffer before your 4:00pm flight.' },
+        zh: { name: '香港国际机场 HKIA（T1航站楼）', time: '13:45 抵达（16:00起飞）', metro: '专车直达航站楼', note: '13:45左右抵达，为16:00航班预留2小时15分充足缓冲。' }
       }
     ];
 
