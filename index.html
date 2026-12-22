@@ -135,6 +135,51 @@
       line-height: 1.45;
     }
     .sidebar-header strong { color: var(--text); }
+    .search-bar {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+    }
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    #search-input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 28px 7px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      outline: none;
+    }
+    #search-input:focus {
+      border-color: var(--accent);
+    }
+    #search-input::placeholder {
+      color: var(--muted);
+    }
+    #search-clear {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 2px 4px;
+      display: none;
+    }
+    #search-clear.visible {
+      display: block;
+    }
     #stop-list {
       flex: 1;
       overflow-y: auto;
@@ -327,6 +372,12 @@
 
   <main>
     <aside id="sidebar">
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <input type="text" id="search-input" placeholder="Search food, malls, attractions… (e.g. 大鸽饭, Pop Mart)" autocomplete="off" />
+          <button id="search-clear" type="button" aria-label="Clear search">×</button>
+        </div>
+      </div>
       <div class="sidebar-header" id="day-summary"></div>
       <div id="stop-list"></div>
     </aside>
@@ -372,7 +423,10 @@
         amapPopup: 'Open in 高德地图 ↗',
         baiduPopup: 'Open in 百度地图 ↗',
         schematicTitle: 'SHENZHEN CORRIDOR SCHEMATIC (WEST: BAO\'AN / NANSHAN  ←  FUTIAN BASE  →  EAST: LUOHU / DAFEN)',
-        schematicAxis: 'Line 1 East–West Axis (深南大道)'
+        schematicAxis: 'Line 1 East–West Axis (深南大道)',
+        searchPlaceholder: 'Search food, malls, spots… (e.g. 大鸽饭, Pop Mart)',
+        searchSummary: (n, q) => `<strong>Search "${q}":</strong> ${n} matching ${n === 1 ? 'stop' : 'stops'} across all days (day & time shown on each card).`,
+        dayNames: { 0: 'Base', 1: 'Day 1 · Tue 29 Dec', 2: 'Day 2 · Wed 30 Dec', 3: 'Day 3 · Thu 31 Dec', 4: 'Day 4 · Fri 1 Jan', 5: 'Day 5 · Sat 2 Jan' }
       },
       zh: {
         docTitle: '深圳 5 日行程地图 (12月29日–1月2日) · 高德 / 百度',
@@ -397,26 +451,29 @@
         amapPopup: '在高德地图中打开 ↗',
         baiduPopup: '在百度地图中打开 ↗',
         schematicTitle: '深圳东西走廊示意图（西：宝安 / 南山  ←  福田大本营  →  东：罗湖 / 大芬）',
-        schematicAxis: '地铁1号线东西主轴（深南大道）'
+        schematicAxis: '地铁1号线东西主轴（深南大道）',
+        searchPlaceholder: '搜索景点、餐厅、美食…（如：大鸽饭、Pop Mart）',
+        searchSummary: (n, q) => `<strong>搜索 "${q}"：</strong>共找到 ${n} 个匹配站点（卡片已标明日期与时间）。`,
+        dayNames: { 0: '大本营', 1: '第1天 · 12/29 周二', 2: '第2天 · 12/30 周三', 3: '第3天 · 12/31 跨年', 4: '第4天 · 1/1 周五', 5: '第5天 · 1/2 周六' }
       }
     };
 
     const DAY_SUMMARIES = {
       en: {
-        all: '<strong>All Days Overview:</strong> Futian CBD is your hub. Day 1 walks the Futian axis + hops east to Dongmen; Day 2 sweeps north to Lotus Hill then west through OCT-LOFT, MixC World & Nantou; Day 3 is East Futian (+ optional Dafen); Day 4 runs east to Huaqiangbei then westbound on Line 2 to Shenzhen Bay; Day 5 hops east to Luohu MixC then straight west to Bao\'an Airport.',
+        all: '<strong>All Days Overview:</strong> Futian CBD is your hub. Day 1 walks the Futian axis + hops east to Dongmen; Day 2 sweeps north to Lotus Hill then west through OCT-LOFT, MixC World & Nantou; Day 3 is East Futian (+ optional Dafen); Day 4 runs east to Huaqiangbei then westbound on Line 2 to Shenzhen Bay; Day 5 hops east to Luohu MixC, grabs bags at ~12:15pm, and heads by car/DiDi via Shenzhen Bay Port to HKIA.',
         1: '<strong>Day 1 · Tue 29 Dec (from 3pm):</strong> Straight line west on foot from hotel (One Avenue → Ping An FREE SKY → COCO Park Dagefan), then Line 1 east 6 stops to Dongmen night market, and Line 1 back to 岗厦.',
-        2: '<strong>Day 2 · Wed 30 Dec:</strong> Breakfast at 岗厦村 → north 2 stops to Lotus Hill → back to Ping An North Tower for lunch → one continuous westward run along Line 1/12 (OCT-LOFT → MixC World → Nantou Ancient City).',
+        2: '<strong>Day 2 · Wed 30 Dec:</strong> Breakfast at 岗厦村 → north 2 stops to Lotus Hill → back to Ping An North Tower for lunch → one continuous westward run along Line 1/12 (OCT-LOFT → MixC World → Nantou Ancient City) → 俗器 Guizhou BBQ dinner on the way back to Futian.',
         3: '<strong>Day 3 · Thu 31 Dec (NYE):</strong> Optional morning detour to Dafen (L3) or 水立方 spa, then East Futian cluster: Upperhills (fufuchilli + 7pm snowfall) → taxi south to Civic Centre 9pm light show → walkable drinks at Riad.',
         4: '<strong>Day 4 · Fri 1 Jan:</strong> One stop east to Huaqiangbei for dim sum & electronics, then a single westbound Line 2 sweep: 侨香 (E.L.BLOSSOMS) → 后海 (Coastal City & MixC Shenzhen Bay) → Shenzhen Bay Park → Talent Park 7pm light show.',
-        5: '<strong>Day 5 · Sat 2 Jan (4pm flight):</strong> Last 肠粉 at 岗厦村 → Line 1 east to 大剧院 (MixC Luohu souvenir run + 芸山季 lunch) → back to 会展中心 for bags → walk to 福田站 → Line 11 direct to Airport (35m).'
+        5: '<strong>Day 5 · Sat 2 Jan (4pm HKIA flight):</strong> Last 肠粉 at 岗厦村 → Line 1 east to MixC Luohu (9:45am souvenirs + 11am 芸山季 lunch, leave by 11:50am) → hotel bags ~12:15pm → DiDi/car via Shenzhen Bay Port (~1.5h total) to HKIA by ~1:50pm.'
       },
       zh: {
-        all: '<strong>五日总览：</strong>以福田中心区为大本营。第1天沿福田中轴步行向西，再东行至东门夜市；第2天早起北上莲花山，随后一路向西逛华侨城、万象天地与南头古城；第3天聚焦福田东（可选大芬油画村或水立方）与市民中心跨年；第4天早茶华强北后沿2号线一路向西至深圳湾与人才公园；第5天东去罗湖万象城扫货吃菌锅，回酒店取行李后从福田站乘11号线直达机场。',
+        all: '<strong>五日总览：</strong>以福田中心区为大本营。第1天沿福田中轴步行向西，再东行至东门夜市；第2天早起北上莲花山，随后一路向西逛华侨城、万象天地与南头古城；第3天聚焦福田东（可选大芬油画村或水立方）与市民中心跨年；第4天早茶华强北后沿2号线一路向西至深圳湾与人才公园；第5天东去罗湖万象城扫货吃菌锅，12:15回酒店取行李后打车/专车经深圳湾口岸前往香港国际机场。',
         1: '<strong>第1天 · 12月29日 周二（15:00起）：</strong>从酒店步行向西串起卓悦中心、平安金融中心云际观光层与 COCO Park 大鸽饭，随后乘1号线向东6站逛东门步行街夜市，结束后乘1号线4站回岗厦。',
-        2: '<strong>第2天 · 12月30日 周三：</strong>岗厦村吃肠粉 → 北上2站登莲花山公园 → 回平安金融中心北塔吃湘颂午餐 → 沿1号线/12号线一路向西（OCT-LOFT → 万象天地 → 南头古城）。',
+        2: '<strong>第2天 · 12月30日 周三：</strong>岗厦村吃肠粉 → 北上2站登莲花山公园 → 回平安金融中心北塔吃湘颂午餐 → 沿1号线/12号线一路向西（OCT-LOFT → 万象天地 → 南头古城）→ 回福田顺路吃俗器贵州烤肉晚餐。',
         3: '<strong>第3天 · 12月31日 周四（跨年夜）：</strong>上午可选去大芬油画村（3号线）或水立方水疗，下午聚焦福田东：深业上城喝咖啡、吃 fufuchilli 晚餐、看19:00飘雪 → 打车南下市民中心看21:00灯光秀 → 步行回岗厦北 Riad 小酌。',
         4: '<strong>第4天 · 1月1日 周五：</strong>向东1站去华强北吃早茶与逛电子市场，随后沿2号线一路向西：侨香（E.L.BLOSSOMS）→ 后海（海岸城与深圳湾万象城）→ 深圳湾公园看日落 → 人才公园19:00灯光秀。',
-        5: '<strong>第5天 · 1月2日 周六（16:00航班）：</strong>岗厦村再吃一次肠粉、9:00退房寄存行李 → 1号线向东至大剧院（罗湖万象城买手信 + 芸山季午餐）→ 回会展中心取行李 → 步行至福田站乘11号线直达宝安机场（约35分钟）。'
+        5: '<strong>第5天 · 1月2日 周六（16:00 香港机场航班）：</strong>岗厦村早餐、9:00退房寄存行李 → 1号线至大剧院（9:45罗湖万象城买手信 + 11:00芸山季开餐，11:50前结束）→ 12:15回酒店取行李 → 滴滴/两地牌专车经深圳湾口岸过关赴香港机场（全程约1.5小时，13:50前抵达）。'
       }
     };
 
@@ -496,6 +553,11 @@
         en: { name: '南头古城 Nantou Ancient City', time: '4:45 PM', metro: '桃园 → L12 / 12m taxi', note: 'Lanterns at dusk (~5:50pm), ceramics studios & 文创 boutiques.' },
         zh: { name: '南头古城', time: '16:45', metro: '打车约12分钟 / 桃园换12号线', note: '傍晚亮灯（日落约17:50），逛手作陶瓷工作室与文创小店。' }
       },
+      {
+        id: 'd2-7', day: 2, order: 7, lat: 22.5355, lng: 114.0605, alt: false,
+        en: { name: '俗器 Guizhou BBQ (贵州烙锅/烤肉)', time: '6:30 PM Dinner', metro: 'On the way back to Futian (check Dianping branch)', note: 'Fits Day 2\'s open "dinner on the way home" slot after Nantou. Queue on 大众点评 before leaving Nantou; pick the Futian or Nanshan branch closest to your route.' },
+        zh: { name: '俗器·贵州烙锅/烤肉', time: '18:30 晚餐', metro: '南头返程回福田顺路（大众点评选最近门店）', note: '刚好填补第2天“回程顺路晚餐”空档！离开南头前先在大众点评取号，可选南山或福田门店，吃完直接回酒店。' }
+      },
 
       // Day 3
       {
@@ -574,18 +636,18 @@
       },
       {
         id: 'd5-2', day: 5, order: 2, lat: 22.5410, lng: 114.1110, alt: false,
-        en: { name: '万象城 MixC Luohu + 芸山季 (三期5F)', time: '10:00 AM', metro: '大剧院站 (L1, ~10m)', note: 'Same-day souvenir run (鲍师傅, the Roll\'ING, 薛记, KUMO KUMO, 前胜) + 11am mushroom hotpot.' },
-        zh: { name: '罗湖万象城（手信扫货 + 芸山季午餐）', time: '10:00', metro: '大剧院站（1号线约10分钟）', note: '一站买齐当日新鲜伴手礼（鲍师傅、the Roll\'ING、薛记炒货、KUMO KUMO、前胜点心社），11:00 吃芸山季云南野生菌火锅（三期5F T515）。' }
+        en: { name: '万象城 MixC Luohu + 芸山季 (三期5F)', time: '9:45 AM – 11:50 AM', metro: '大剧院站 (L1, ~10m)', note: 'Souvenir run at 10am (鲍师傅, the Roll\'ING, 薛记, KUMO KUMO, 前胜) + early 11am mushroom hotpot (leave by 11:50am to catch HKIA border window).' },
+        zh: { name: '罗湖万象城（手信扫货 + 芸山季早午餐）', time: '09:45 – 11:50', metro: '大剧院站（1号线约10分钟）', note: '10:00开门即买齐当日新鲜伴手礼（鲍师傅、the Roll\'ING、薛记炒货、KUMO KUMO、前胜点心社），11:00吃芸山季（三期5F T515），11:50前出发回酒店取行李。' }
       },
       {
-        id: 'd5-3', day: 5, order: 3, lat: 22.5385, lng: 114.0545, alt: false,
-        en: { name: '福田站 Futian Station (Line 11 Express)', time: '1:00 PM', metro: 'Walk from 会展中心', note: 'Collect bags ~12:35, board Line 11 direct to Airport (35min; business carriage at rear).' },
-        zh: { name: '福田站（乘11号线快线去机场）', time: '13:00', metro: '从会展中心取行李后步行前往', note: '约12:35回酒店取行李，13:00从福田站乘11号线直达机场（35分钟，车尾可买商务座）。' }
+        id: 'd5-3', day: 5, order: 3, lat: 22.4978, lng: 113.9445, alt: false,
+        en: { name: '深圳湾口岸 Shenzhen Bay Port (DiDi / Car)', time: '12:15 PM – 1:10 PM', metro: 'DiDi from Hotel (~25m)', note: 'Collect bags at hotel ~12:15pm → DiDi (~25m) to Shenzhen Bay Port → clear border (~25–35m) → HK taxi/car to HKIA. (Or book a 粤港两地牌 cross-border car door-to-door ~75–90m total.)' },
+        zh: { name: '深圳湾口岸（滴滴 / 粤港专车过关）', time: '12:15 – 13:10', metro: '酒店打滴滴约25分钟', note: '12:15回酒店取行李打车赴深圳湾口岸（约25分钟），过关约25–35分钟后换乘香港的士/巴士；或直接预约粤港两地牌专车酒店直达机场（全程约75–90分钟）。' }
       },
       {
-        id: 'd5-4', day: 5, order: 4, lat: 22.6265, lng: 113.8145, alt: false,
-        en: { name: '深圳宝安国际机场 (机场站)', time: '1:50 PM', metro: 'Line 11 direct', note: 'Terminal by ~1:50pm for 4pm flight. Airside 麦轩 荔枝酥.' },
-        zh: { name: '深圳宝安国际机场（机场站）', time: '13:50 抵达', metro: '11号线直达', note: '16:00航班预留2小时+，安检后可补买麦轩荔枝酥、蝴蝶酥等深圳手信。' }
+        id: 'd5-4', day: 5, order: 4, lat: 22.3080, lng: 113.9185, alt: false,
+        en: { name: '香港国际机场 HKIA (Terminal 1)', time: '1:50 PM (4pm Flight)', metro: 'HK Taxi / Cross-border Car (~35–40m)', note: '~35–40m drive from Shenzhen Bay Port across Shenzhen Bay Bridge. Arriving ~1:50pm gives a 2h10m buffer before 4:00pm flight.' },
+        zh: { name: '香港国际机场 HKIA（T1航站楼）', time: '13:50 抵达（16:00起飞）', metro: '香港的士 / 专车约35–40分钟', note: '经深圳湾大桥直达机场约35–40分钟，13:50左右抵达为16:00航班预留2小时+缓冲。' }
       }
     ];
 
@@ -613,6 +675,7 @@
       'd2-4':['深圳华侨城创意文化园'],
       'd2-5':['深圳万象天地 里巷'],
       'd2-6':['南头古城 深圳 夜景'],
+      'd2-7':['俗器 贵州烙锅 深圳','贵州烤肉 烙锅'],
       'd3-alt1':['深圳大芬油画村'],
       'd3-alt2':['水立方水疗 深圳 新洲'],
       'd3-1':['深业上城 小镇','fufuchilli 深业上城 菜品'],
@@ -628,8 +691,8 @@
       'd4-7':['深圳人才公园 灯光秀'],
       'd5-1':['普宁肠粉 铁盘'],
       'd5-2':['罗湖万象城','芸山季 云南野生菌火锅'],
-      'd5-3':['深圳福田站 地铁'],
-      'd5-4':['深圳宝安国际机场 T3']
+      'd5-3':['深圳湾口岸'],
+      'd5-4':['香港国际机场 T1']
     };
 
     function photoStrip(s) {
@@ -660,6 +723,7 @@
       document.getElementById('toggle-alts').textContent = t.showAlts;
       document.getElementById('toggle-view').textContent = t.schematicView;
       document.getElementById('toggle-lang').textContent = t.langSwitch;
+      document.getElementById('search-input').placeholder = t.searchPlaceholder;
 
       const statusEl = document.getElementById('tile-status');
       if (typeof L === 'undefined') {
@@ -705,7 +769,20 @@
       render();
     }
 
+    let searchQuery = '';
+
     function getFilteredStops() {
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        return STOPS.filter(s => {
+          const hay = [
+            s.en.name, s.en.time, s.en.metro, s.en.note,
+            s.zh.name, s.zh.time, s.zh.metro, s.zh.note,
+            ...(PHOTOS[s.id] || [])
+          ].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+      }
       return STOPS.filter(s => {
         if (!showAlts && s.alt) return false;
         if (currentDay === 'all') return true;
@@ -716,7 +793,10 @@
     function render() {
       const t = UI_TEXT[currentLang];
       const stops = getFilteredStops();
-      document.getElementById('day-summary').innerHTML = DAY_SUMMARIES[currentLang][currentDay];
+      const q = searchQuery.trim();
+      document.getElementById('day-summary').innerHTML = q
+        ? t.searchSummary(stops.length, q)
+        : DAY_SUMMARIES[currentLang][currentDay];
 
       // Sidebar list
       const list = document.getElementById('stop-list');
@@ -728,13 +808,14 @@
         card.dataset.id = s.id;
         const bg = s.day === 0 ? '#111827' : DAY_COLORS[s.day];
         const border = s.day === 0 ? 'border:1.5px solid #facc15;color:#facc15;' : '';
+        const whenLine = q ? `<strong>${t.dayNames[s.day]}</strong> · ${info.time}` : info.time;
         card.innerHTML = `
           ${photoStrip(s)}
           <div class="stop-top">
             <span class="badge" style="background:${bg};${border}">${s.day === 0 ? '★' : `D${s.day}·${s.order}`}</span>
             <div class="stop-title">${info.name}</div>
           </div>
-          <div class="stop-meta">${info.time} · ${info.metro}<br>${info.note}</div>
+          <div class="stop-meta">${whenLine} · ${info.metro}<br>${info.note}</div>
           <div class="stop-links">
             <a class="map-link" href="${amapUrl(s)}" target="_blank" onclick="event.stopPropagation()">${t.amapCard}</a>
             <a class="map-link baidu" href="${baiduUrl(s)}" target="_blank" onclick="event.stopPropagation()">${t.baiduCard}</a>
@@ -863,11 +944,32 @@
       else if (map) setTimeout(() => map.invalidateSize(), 50);
     }
 
+    const searchInput = document.getElementById('search-input');
+    const searchClear = document.getElementById('search-clear');
+
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      searchClear.classList.toggle('visible', searchQuery.length > 0);
+      render();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      searchClear.classList.remove('visible');
+      render();
+    });
+
     document.querySelectorAll('.day-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentDay = btn.dataset.day;
+        if (searchQuery) {
+          searchInput.value = '';
+          searchQuery = '';
+          searchClear.classList.remove('visible');
+        }
         render();
       });
     });
